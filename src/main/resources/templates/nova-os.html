@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGOS | Nova Ordem de Serviço</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="bi bi-clipboard-check"></i>
+                </div>
+                <div>
+                    <h2>Sistema Gerenciador de O.S</h2>
+                    <span>Gerenciamento de O.S.</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <span class="menu-label">MENU PRINCIPAL</span>
+
+                <a th:href="@{/}" class="nav-link">
+                    <i class="bi bi-grid"></i>
+                    <span>Início</span>
+                </a>
+
+                <a th:href="@{/}" class="nav-link">
+                    <i class="bi bi-clipboard-list"></i>
+                    <span>Ordens de Serviço</span>
+                </a>
+
+                <a th:href="@{/ordens/nova}" class="nav-link active">
+                    <i class="bi bi-plus-circle"></i>
+                    <span>Nova O.S.</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <i class="bi bi-building"></i>
+                <span>Gráfica e Papelaria</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="breadcrumb">SGOS / Nova O.S.</span>
+                    <h1>Nova Ordem de Serviço</h1>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="bi bi-person"></i>
+                    </div>
+                    <div>
+                        <strong>Usuário</strong>
+                        <span>Administrador</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="page-content">
+                <div class="orders-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Cadastrar Ordem de Serviço</h2>
+                            <p>Preencha os dados para salvar no sistema.</p>
+                        </div>
+                    </div>
+
+                    <form th:action="@{/ordens}" th:object="${ordem}" method="post">
+                        <div style="display: grid; gap: 16px; max-width: 520px;">
+                            <div>
+                                <label for="cliente" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: bold;">Cliente</label>
+                                <input id="cliente" type="text" th:field="*{cliente}" required
+                                       placeholder="Ex: Maria Oliveira"
+                                       style="width: 100%; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px;">
+                            </div>
+
+                            <div>
+                                <label for="servico" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: bold;">Serviço</label>
+                                <input id="servico" type="text" th:field="*{servico}" required
+                                       placeholder="Ex: Impressão"
+                                       style="width: 100%; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px;">
+                            </div>
+
+                            <div>
+                                <label for="prazo" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: bold;">Prazo</label>
+                                <input id="prazo" type="date" th:field="*{prazo}" required
+                                       style="width: 100%; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px;">
+                            </div>
+
+                            <div>
+                                <label for="status" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: bold;">Status</label>
+                                <select id="status" th:field="*{status}"
+                                        style="width: 100%; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px; background: #fff;">
+                                    <option th:each="st : ${statuses}"
+                                            th:value="${st}"
+                                            th:text="${st.descricao}">
+                                        Pendente
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div style="display: flex; gap: 12px; margin-top: 8px;">
+                                <button type="submit" class="btn-primary" style="border: none; cursor: pointer;">
+                                    Salvar Ordem
+                                </button>
+                                <a th:href="@{/}" style="display: inline-flex; align-items: center; padding: 12px 17px; color: #64748B; text-decoration: none; font-size: 13px;">
+                                    Cancelar
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+</body>
+</html>
