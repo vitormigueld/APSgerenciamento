@@ -7,6 +7,8 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class OrdemServico {
@@ -15,16 +17,19 @@ public class OrdemServico {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne
+    @JoinColumn(name = "cliente_id")
+    private Cliente cliente;
+
     private String numeroOs;
-    private String cliente;
     private String servico;
     private LocalDate prazo;
 
     @Enumerated(EnumType.STRING)
     private StatusOrdem status;
-
     public OrdemServico() {
     }
+    
 
     public Long getId() {
         return id;
@@ -42,11 +47,13 @@ public class OrdemServico {
         this.numeroOs = numeroOs;
     }
 
-    public String getCliente() {
+    public Cliente getCliente() {
         return cliente;
     }
 
-    public void setCliente(String cliente) {
+    
+
+    public void setCliente(Cliente cliente) {
         this.cliente = cliente;
     }
 

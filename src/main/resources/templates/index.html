@@ -40,9 +40,14 @@
                     <span>Início</span>
                 </a>
 
-                <a th:href="@{/}" class="nav-link">
+                <a th:href="@{/ordens}" class="nav-link">
                     <i class="bi bi-clipboard-list"></i>
                     <span>Ordens de Serviço</span>
+                </a>
+
+                <a th:href="@{/clientes}" class="nav-link">
+                    <i class="bi bi-people"></i>
+                    <span>Clientes</span>
                 </a>
 
                 <a th:href="@{/ordens/nova}" class="nav-link">
@@ -91,11 +96,6 @@
                         <h2>Bem-vindo!</h2>
                         <p>Acompanhe e gerencie suas ordens de serviço.</p>
                     </div>
-
-                    <a th:href="@{/ordens/nova}" class="btn-primary">
-                        <i class="bi bi-plus-lg"></i>
-                        Nova Ordem de Serviço
-                    </a>
                 </div>
 
                 <!-- INDICADORES -->
@@ -156,7 +156,7 @@
                             <p>Visualize os últimos serviços cadastrados.</p>
                         </div>
 
-                        <a th:href="@{/}" class="view-all">
+                        <a th:href="@{/ordens}" class="view-all">
                             Ver todas
                             <i class="bi bi-arrow-right"></i>
                         </a>
@@ -174,7 +174,6 @@
                                     <th>Status</th>
                                 </tr>
                             </thead>
-
                             <tbody>
                                 <tr th:if="${#lists.isEmpty(ordens)}">
                                     <td colspan="5">Nenhuma ordem de serviço cadastrada ainda.</td>
@@ -182,13 +181,13 @@
 
                                 <tr th:each="ordem : ${ordens}">
                                     <td th:text="${ordem.numeroOs}">#00001</td>
-                                    <td th:text="${ordem.cliente}">Cliente</td>
+                                    <td th:text="${ordem.cliente != null ? ordem.cliente.nome : '-'}">Cliente</td>
                                     <td th:text="${ordem.servico}">Serviço</td>
-                                    <td th:text="${#temporals.format(ordem.prazo, 'dd/MM/yyyy')}">01/01/2026</td>
+                                    <td th:text="${ordem.prazo != null ? #temporals.format(ordem.prazo, 'dd/MM/yyyy') : '-'}">01/01/2026</td>
                                     <td>
                                         <span class="status"
-                                              th:classappend="${ordem.status.cssClass}"
-                                              th:text="${ordem.status.descricao}">
+                                            th:classappend="${ordem.status != null ? ordem.status.cssClass : ''}"
+                                            th:text="${ordem.status != null ? ordem.status.descricao : '-'}">
                                             Pendente
                                         </span>
                                     </td>

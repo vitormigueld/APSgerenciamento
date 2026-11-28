@@ -35,9 +35,14 @@
                     <span>Início</span>
                 </a>
 
-                <a th:href="@{/}" class="nav-link">
+                <a th:href="@{/ordens}" class="nav-link">
                     <i class="bi bi-clipboard-list"></i>
                     <span>Ordens de Serviço</span>
+                </a>
+
+                <a th:href="@{/clientes}" class="nav-link">
+                    <i class="bi bi-people"></i>
+                    <span>Clientes</span>
                 </a>
 
                 <a th:href="@{/ordens/nova}" class="nav-link active">
@@ -79,13 +84,23 @@
                         </div>
                     </div>
 
+                    <div th:if="${erro}" style="margin-bottom: 16px; padding: 12px; border-radius: 8px; background: #FEE2E2; color: #991B1B;">
+                        <span th:text="${erro}"></span>
+                    </div>
+
                     <form th:action="@{/ordens}" th:object="${ordem}" method="post">
                         <div style="display: grid; gap: 16px; max-width: 520px;">
                             <div>
                                 <label for="cliente" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: bold;">Cliente</label>
-                                <input id="cliente" type="text" th:field="*{cliente}" required
-                                       placeholder="Ex: Maria Oliveira"
-                                       style="width: 100%; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px;">
+                                <select id="cliente" th:field="*{cliente}" required
+                                        style="width: 100%; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px; background: #fff;">
+                                    <option value="">Selecione um cliente</option>
+                                    <option th:each="c : ${clientes}"
+                                            th:value="${c.id}"
+                                            th:text="${c.nome}">
+                                        Maria Oliveira
+                                    </option>
+                                </select>
                             </div>
 
                             <div>

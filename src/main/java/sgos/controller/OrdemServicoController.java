@@ -11,41 +11,46 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import jakarta.servlet.http.HttpSession;
 import sgos.model.OrdemServico;
 import sgos.model.StatusOrdem;
+import sgos.repository.ClienteRepository;
 import sgos.repository.OrdemServicoRepository;
+
 
 @Controller
 @RequestMapping("/ordens")
 public class OrdemServicoController {
 
     private final OrdemServicoRepository ordemRepository;
+    private final ClienteRepository clienteRepository;
 
-    public OrdemServicoController(OrdemServicoRepository ordemRepository) {
+    public OrdemServicoController(OrdemServicoRepository ordemRepository,
+                                  ClienteRepository clienteRepository) {
         this.ordemRepository = ordemRepository;
-    }
-
-    @GetMapping
-    public String listarOrdens(HttpSession session, Model model) {
-        if (session.getAttribute("usuarioLogado") == null) {
-            return "redirect:/login";
-        }
-
-        model.addAttribute("ordens", ordemRepository.findAll());
-        return "index";
+        this.clienteRepository = clienteRepository;
     }
 
     @GetMapping("/nova")
-    public String exibirFormularioNovaOrdem(HttpSession session, Model model) {
-        if (session.getAttribute("usuarioLogado") == null) {
-            return "redirect:/login";
-        }
-
+    public String novaOrdemForm(Model model) {
         model.addAttribute("ordem", new OrdemServico());
+        model.addAttribute("clientes", clienteRepository.findAll());
         model.addAttribute("statuses", StatusOrdem.values());
-        return "nova-os";
+        return "nova-os"; // confira se existe src/main/resources/templates/nova-os.html
     }
 
+    @GetMapping
+    
+   public String listarOrdens(Model model, HttpSession session) {
+       if (session.getAttribute("usuarioLogado") == null) {
+        return "redirect:/login";
+    }
+
+    model.addAttribute("ordens", ordemRepository.findAll());
+    return "ordens/lista"; // ajuste se o template tiver outro nome ou caminho em templates/
+}
+
     @PostMapping
-    public String salvarOrdem(@ModelAttribute("ordem") OrdemServico ordem, HttpSession session) {
+    public String salvarOrdem(@ModelAttribute("ordem") OrdemServico ordem,
+                              HttpSession session,
+                              Model model) {
         if (session.getAttribute("usuarioLogado") == null) {
             return "redirect:/login";
         }
@@ -57,6 +62,13 @@ public class OrdemServicoController {
 
         if (ordem.getStatus() == null) {
             ordem.setStatus(StatusOrdem.PENDENTE);
+        }
+
+        if (ordem.getCliente() == null || ordem.getCliente().getId() == null) {
+            model.addAttribute("clientes", clienteRepository.findAll());
+            model.addAttribute("statuses", StatusOrdem.values());
+            model.addAttribute("erro", "Selecione um cliente válido.");
+            return "nova-os";
         }
 
         ordemRepository.save(ordem);
