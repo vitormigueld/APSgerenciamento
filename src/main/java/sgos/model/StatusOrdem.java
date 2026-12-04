@@ -4,7 +4,7 @@ package sgos.model;
 public enum StatusOrdem {
     PENDENTE("Pendente", "pending"),
     EM_PRODUCAO("Em produção", "production"),
-    CONCLUIDA("Concluída", "completed");
+    CONCLUIDA("Concluída", "completed"), ABERTA, CANCELADA;
 
     private final String descricao;
     private final String cssClass;
@@ -12,6 +12,12 @@ public enum StatusOrdem {
     StatusOrdem(String descricao, String cssClass) {
         this.descricao = descricao;
         this.cssClass = cssClass;
+    }
+
+     StatusOrdem() {
+        this.descricao = "";
+        this.cssClass = "";
+       
     }
 
     public String getDescricao() {
