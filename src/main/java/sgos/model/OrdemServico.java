@@ -2,7 +2,10 @@ package sgos.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -12,6 +15,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Transient;
 
 @Entity
 public class OrdemServico {
@@ -30,19 +36,92 @@ public class OrdemServico {
     @Column(length = 1000)
     private String descricao;
 
-    private Integer quantidade;
-    private BigDecimal valorTotal;
-    private BigDecimal valorPago;
+    private Integer quantidade = 1;
+    private BigDecimal valorTotal = BigDecimal.ZERO;
+    private BigDecimal valorPago = BigDecimal.ZERO;
     private LocalDate prazo;
-    private LocalDate dataAbertura;
+    private LocalDate dataAbertura = LocalDate.now();
 
     @Enumerated(EnumType.STRING)
-    private StatusOrdem status;
+    private StatusOrdem status = StatusOrdem.PENDENTE;
 
     @Enumerated(EnumType.STRING)
-    private Prioridade prioridade;
+    private Prioridade prioridade = Prioridade.NORMAL;
+
+    @OneToMany(mappedBy = "ordemServico", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ItemOrdemServico> itens = new ArrayList<>();
+
+    @OneToMany(mappedBy = "ordemServico", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Pagamento> pagamentos = new ArrayList<>();
 
     public OrdemServico() {
+    }
+
+    @PrePersist
+    public void preencherPadroesAntesDeSalvar() {
+        if (this.quantidade == null) {
+            this.quantidade = 1;
+        }
+        if (this.valorTotal == null) {
+            this.valorTotal = BigDecimal.ZERO;
+        }
+        if (this.valorPago == null) {
+            this.valorPago = BigDecimal.ZERO;
+        }
+        if (this.dataAbertura == null) {
+            this.dataAbertura = LocalDate.now();
+        }
+        if (this.status == null) {
+            this.status = StatusOrdem.PENDENTE;
+        }
+        if (this.prioridade == null) {
+            this.prioridade = Prioridade.NORMAL;
+        }
+    }
+
+    public void adicionarItem(ItemOrdemServico item) {
+        if (item == null) {
+            return;
+        }
+        item.setOrdemServico(this);
+        if (!this.itens.contains(item)) {
+            this.itens.add(item);
+        }
+        recalcularTotais();
+    }
+
+    public void adicionarPagamento(Pagamento pagamento) {
+        if (pagamento == null) {
+            return;
+        }
+        pagamento.setOrdemServico(this);
+        if (!this.pagamentos.contains(pagamento)) {
+            this.pagamentos.add(pagamento);
+        }
+        recalcularPago();
+    }
+
+    private void recalcularTotais() {
+        this.quantidade = this.itens.stream()
+                .mapToInt(i -> i.getQuantidade() != null ? i.getQuantidade() : 0)
+                .sum();
+
+        this.valorTotal = this.itens.stream()
+                .map(ItemOrdemServico::getSubtotal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    private void recalcularPago() {
+        this.valorPago = this.pagamentos.stream()
+                .map(p -> p.getValor() != null ? p.getValor() : BigDecimal.ZERO)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    @Transient
+    public BigDecimal getSaldoRestante() {
+        BigDecimal total = valorTotal != null ? valorTotal : BigDecimal.ZERO;
+        BigDecimal pago = valorPago != null ? valorPago : BigDecimal.ZERO;
+        return total.subtract(pago);
     }
 
     public Long getId() {
@@ -139,5 +218,21 @@ public class OrdemServico {
 
     public void setPrioridade(Prioridade prioridade) {
         this.prioridade = prioridade;
+    }
+
+    public List<ItemOrdemServico> getItens() {
+        return itens;
+    }
+
+    public void setItens(List<ItemOrdemServico> itens) {
+        this.itens = itens;
+    }
+
+    public List<Pagamento> getPagamentos() {
+        return pagamentos;
+    }
+
+    public void setPagamentos(List<Pagamento> pagamentos) {
+        this.pagamentos = pagamentos;
     }
 }

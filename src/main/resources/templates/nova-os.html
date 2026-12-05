@@ -44,9 +44,6 @@
                     <span>Clientes</span>
                 </a>
 
-                <a 
-                >
-
                 <a th:href="@{/ordens/nova}" class="nav-link active">
                     <i class="bi bi-plus-circle"></i>
                     <span>Nova O.S.</span>
@@ -106,9 +103,24 @@
                             </div>
 
                             <div>
-                                <label for="servico" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: bold;">Serviço</label>
-                                <input id="servico" type="text" th:field="*{servico}" required
-                                       placeholder="Ex: Impressão"
+                                <label for="servicoId" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: bold;">Serviço</label>
+                                <select id="servicoId" name="servicoId" required
+                                        style="width: 100%; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px; background: #fff;">
+                                    <option value="">Selecione um serviço</option>
+                                    <option th:each="s : ${servicos}"
+                                            th:value="${s.id}"
+                                            th:text="${s.nome + ' - R$ ' + #numbers.formatDecimal(s.valorUnitario, 1, 'POINT', 2, 'COMMA')}">
+                                        Impressão - R$ 2,50
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="quantidade" style="display: block; margin-bottom: 6px; font-size: 13px; font-weight: bold;">Quantidade</label>
+                                <input id="quantidade" type="number" name="quantidade"
+                                       th:value="${ordem.quantidade != null ? ordem.quantidade : 1}"
+                                       min="1" step="1" required
+                                       placeholder="Ex: 100"
                                        style="width: 100%; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px;">
                             </div>
 

@@ -32,7 +32,7 @@
                 <td th:text="${ordem.numeroOs}">OS-001</td>
                 <td th:text="${ordem.cliente != null ? ordem.cliente.nome : '-'}">Cliente</td>
                 <td th:text="${ordem.servico}">Serviço</td>
-                <td th:text="${ordem.quantidade}">1</td>
+                <td th:text="${ordem.quantidade != null ? ordem.quantidade : 0}">1</td>
                 <td th:text="${ordem.prioridade}">NORMAL</td>
                 <td th:text="${ordem.status}">ABERTA</td>
                 <td th:text="${ordem.dataAbertura}">2026-12-04</td>
