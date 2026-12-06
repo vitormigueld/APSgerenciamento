@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Relatório Geral - SGOS</title>
+    <style>
+        body {
+            background-color: #e6f2ff; /* Fundo azul claro */
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            color: #1a2a3a;
+        }
+        .topo {
+            margin-bottom: 20px;
+        }
+        .topo a, .topo button {
+            padding: 8px 12px;
+            background-color: #2b6cb0;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+        .resumo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .card {
+            background-color: #ffffff;
+            border-left: 5px solid #2b6cb0;
+            padding: 12px 18px;
+            border-radius: 6px;
+            min-width: 160px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            margin: 0 0 6px 0;
+            font-size: 13px;
+            color: #555;
+        }
+        .card p {
+            margin: 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            background-color: #ffffff;
+            border-collapse: collapse;
+        }
+        th {
+            background-color: #2b6cb0;
+            color: white;
+        }
+        th, td {
+            border: 1px solid #cbd5e0;
+            padding: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Relatório Geral - SGOS</h1>
+
+    <div class="topo">
+        <a th:href="@{/ordens}">Voltar para Ordens</a>
+        <a th:href="@{/}">Início</a>
+        <button onclick="window.print()">Imprimir / Salvar PDF</button>
+    </div>
+
+    <h2>Resumo Geral</h2>
+    <div class="resumo">
+        <div class="card">
+            <h3>Clientes Cadastrados</h3>
+            <p th:text="${totalClientes ?: 0}">0</p>
+        </div>
+        <div class="card">
+            <h3>Total de O.S.</h3>
+            <p th:text="${totalOrdens ?: 0}">0</p>
+        </div>
+        <div class="card">
+            <h3>Concluídas</h3>
+            <p th:text="${concluidas ?: 0}">0</p>
+        </div>
+        <div class="card">
+            <h3>Em Aberto / Pendentes</h3>
+            <p th:text="${pendentes ?: 0}">0</p>
+        </div>
+        <div class="card">
+            <h3>Canceladas</h3>
+            <p th:text="${canceladas ?: 0}">0</p>
+        </div>
+        <div class="card">
+            <h3>Valor Total</h3>
+            <p th:text="'R$ ' + ${#numbers.formatDecimal(faturamentoTotal ?: 0, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</p>
+        </div>
+        <div class="card">
+            <h3>Total Recebido</h3>
+            <p th:text="'R$ ' + ${#numbers.formatDecimal(totalRecebido ?: 0, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</p>
+        </div>
+        <div class="card">
+            <h3>Saldo a Receber</h3>
+            <p th:text="'R$ ' + ${#numbers.formatDecimal(totalPendente ?: 0, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</p>
+        </div>
+    </div>
+
+    <h2>Detalhamento das Ordens de Serviço</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nº OS</th>
+                <th>Cliente</th>
+                <th>Serviço</th>
+                <th>Status</th>
+                <th>Abertura</th>
+                <th>Prazo</th>
+                <th>Total</th>
+                <th>Pago</th>
+                <th>Restante</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="ordem : ${ordens}"
+                th:with="totalOs=${ordem.valorTotal ?: 0},
+                         pagoOs=${ordem.valorPago ?: 0},
+                         restanteOs=${totalOs - pagoOs}">
+                <td th:text="${ordem.numeroOs ?: '-'}">#00126</td>
+                <td th:text="${ordem.cliente != null ? ordem.cliente.nome : '-'}">Cliente</td>
+                <td th:text="${ordem.servico ?: '-'}">Serviço</td>
+                <td th:text="${ordem.status ?: '-'}">PENDENTE</td>
+                <td th:text="${ordem.dataAbertura != null ? #temporals.format(ordem.dataAbertura, 'dd/MM/yyyy') : '-'}">05/12/2026</td>
+                <td th:text="${ordem.prazo != null ? #temporals.format(ordem.prazo, 'dd/MM/yyyy') : '-'}">10/12/2026</td>
+                <td th:text="'R$ ' + ${#numbers.formatDecimal(totalOs, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+                <td th:text="'R$ ' + ${#numbers.formatDecimal(pagoOs, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+                <td th:text="'R$ ' + ${#numbers.formatDecimal(restanteOs > 0 ? restanteOs : 0, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(ordens)}">
+                <td colspan="9">Nenhuma ordem de serviço registrada.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

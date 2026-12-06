@@ -2,48 +2,193 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ordens de Serviço - SGOS</title>
+    <style>
+        body {
+            background-color: #e6f2ff;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 24px;
+            color: #1f2937;
+        }
+        .container-box {
+            max-width: 1280px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(23, 43, 77, 0.06);
+            padding: 24px;
+        }
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #172b4d;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            transition: background-color 0.15s ease;
+        }
+        .nav-links a:hover {
+            background-color: #dbeafe;
+        }
+        .alert-sucesso {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+        .alert-erro {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            font-size: 14px;
+        }
+        thead th {
+            background-color: #1d4ed8;
+            color: #ffffff;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        tbody td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            vertical-align: middle;
+        }
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+        .acoes {
+            white-space: nowrap;
+        }
+        .acoes a {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        .link-detalhes {
+            color: #1d4ed8;
+        }
+        .link-editar {
+            color: #0369a1;
+        }
+        .link-excluir {
+            color: #b91c1c;
+        }
+        .btn-finalizar {
+            background-color: #16a34a;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+        .btn-finalizar:hover {
+            background-color: #15803d;
+            transform: translateY(-1px);
+        }
+    </style>
 </head>
 <body>
-    <h1>Ordens de Serviço</h1>
+    <div class="container-box">
+        <div class="header-bar">
+            <h1>Ordens de Serviço</h1>
 
-    <div>
-        <a th:href="@{/ordens/nova}">Nova Ordem de Serviço</a>
-        <a th:href="@{/}">Início</a>
+            <div class="nav-links">
+                <a th:href="@{/ordens/nova}">+ Nova Ordem de Serviço</a>
+                <a th:href="@{/ordens/relatorio}">Relatório Geral</a>
+                <a th:href="@{/clientes}">Clientes</a>
+                <a th:href="@{/inicio}">Início</a>
+            </div>
+        </div>
+
+        <div th:if="${sucesso}" class="alert-sucesso" th:text="${sucesso}"></div>
+        <div th:if="${mensagem}" class="alert-sucesso" th:text="${mensagem}"></div>
+        <div th:if="${erro}" class="alert-erro" th:text="${erro}"></div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Número</th>
+                        <th>Cliente</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="ordem : ${ordens}">
+                        <td th:text="${ordem.numeroOs != null ? ordem.numeroOs : ordem.id}">#00001</td>
+                        <td th:text="${ordem.cliente != null ? ordem.cliente.nome : '-'}">Cliente</td>
+                        <td th:text="${ordem.status != null ? ordem.status : '-'}">PENDENTE</td>
+                        <td class="acoes">
+                            <span th:if="${ordem.id != null}">
+                                <a th:href="@{/ordens/{id}(id=${ordem.id})}" class="link-detalhes">Detalhes</a>
+                                <a th:href="@{/ordens/{id}/editar(id=${ordem.id})}" class="link-editar">Editar</a>
+                                <a th:href="@{/ordens/{id}/excluir(id=${ordem.id})}"
+                                   class="link-excluir"
+                                   onclick="return confirm('Deseja realmente excluir esta O.S.?');">Excluir</a>
+
+                                <form th:if="${ordem.status != null and ordem.status.name() != 'CONCLUIDA' and ordem.status.name() != 'CANCELADA'}"
+                                      th:action="@{/ordens/{id}/finalizar(id=${ordem.id})}"
+                                      method="post"
+                                      style="display:inline;">
+                                    <button type="submit" class="btn-finalizar">Finalizar</button>
+                                </form>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(ordens)}">
+                        <td colspan="4">Nenhuma ordem de serviço encontrada.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
-
-    <table border="1" cellpadding="8" cellspacing="0">
-        <thead>
-            <tr>
-                <th>Nº OS</th>
-                <th>Cliente</th>
-                <th>Serviço</th>
-                <th>Qtd.</th>
-                <th>Prioridade</th>
-                <th>Status</th>
-                <th>Abertura</th>
-                <th>Prazo</th>
-                <th>Valor Total</th>
-                <th>Valor Pago</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="ordem : ${ordens}">
-                <td th:text="${ordem.numeroOs}">OS-001</td>
-                <td th:text="${ordem.cliente != null ? ordem.cliente.nome : '-'}">Cliente</td>
-                <td th:text="${ordem.servico}">Serviço</td>
-                <td th:text="${ordem.quantidade != null ? ordem.quantidade : 0}">1</td>
-                <td th:text="${ordem.prioridade}">NORMAL</td>
-                <td th:text="${ordem.status}">ABERTA</td>
-                <td th:text="${ordem.dataAbertura}">2026-12-04</td>
-                <td th:text="${ordem.prazo}">2026-12-10</td>
-                <td th:text="${ordem.valorTotal != null ? 'R$ ' + #numbers.formatDecimal(ordem.valorTotal, 1, 'POINT', 2, 'COMMA') : 'R$ 0,00'}">R$ 0,00</td>
-                <td th:text="${ordem.valorPago != null ? 'R$ ' + #numbers.formatDecimal(ordem.valorPago, 1, 'POINT', 2, 'COMMA') : 'R$ 0,00'}">R$ 0,00</td>
-            </tr>
-            <tr th:if="${#lists.isEmpty(ordens)}">
-                <td colspan="10">Nenhuma ordem de serviço cadastrada.</td>
-            </tr>
-        </tbody>
-    </table>
 </body>
 </html>

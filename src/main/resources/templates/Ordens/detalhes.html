@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Detalhes da O.S. ' + ${ordem.numeroOs} + ' - SGOS'">Detalhes da O.S. - SGOS</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="bi bi-clipboard-check"></i>
+                </div>
+                <div>
+                    <h2>Sistema Gerenciador de O.S</h2>
+                    <span>Gerenciamento de O.S.</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <span class="menu-label">MENU PRINCIPAL</span>
+
+                <a th:href="@{/inicio}" class="nav-link">
+                    <i class="bi bi-grid"></i>
+                    <span>Início</span>
+                </a>
+
+                <a th:href="@{/ordens}" class="nav-link active">
+                    <i class="bi bi-clipboard-list"></i>
+                    <span>Ordens de Serviço</span>
+                </a>
+
+                <a th:href="@{/clientes}" class="nav-link">
+                    <i class="bi bi-people"></i>
+                    <span>Clientes</span>
+                </a>
+
+                <a th:href="@{/ordens/nova}" class="nav-link">
+                    <i class="bi bi-plus-circle"></i>
+                    <span>Nova O.S.</span>
+                </a>
+
+                <a th:href="@{/ordens/relatorio}" class="nav-link">
+                    <i class="bi bi-bar-chart-line"></i>
+                    <span>Relatório Geral</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <i class="bi bi-building"></i>
+                <span>Gráfica e Papelaria</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <span class="breadcrumb">SGOS / Ordens de Serviço / Detalhes</span>
+                    <h1 th:text="'Detalhes da Ordem ' + ${ordem.numeroOs}">Detalhes da Ordem</h1>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="bi bi-person"></i>
+                    </div>
+                    <div>
+                        <strong>Usuário</strong>
+                        <span>Administrador</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="page-content">
+                <div class="welcome">
+                    <div>
+                        <h2 th:text="${ordem.numeroOs}">#00130</h2>
+                        <p th:text="'Status atual: ' + ${ordem.status}">Status atual</p>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <a th:href="@{/ordens/{id}/editar(id=${ordem.id})}" class="btn-primary">Editar</a>
+                        <a th:href="@{/ordens}" class="view-all" style="align-self: center;">Voltar para a lista</a>
+                    </div>
+                </div>
+
+                <section class="orders-section" style="margin-bottom: 25px;">
+                    <div class="section-header">
+                        <div>
+                            <h2>Informações da Ordem de Serviço</h2>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; gap: 10px; font-size: 14px;">
+                        <p><strong>Número da O.S.:</strong> <span th:text="${ordem.numeroOs}">-</span></p>
+                        <p><strong>Cliente:</strong> <span th:text="${ordem.cliente != null ? ordem.cliente.nome : '-'}">-</span></p>
+                        <p><strong>Serviço:</strong> <span th:text="${ordem.servico != null ? ordem.servico : '-'}">-</span></p>
+                        <p><strong>Descrição:</strong> <span th:text="${ordem.descricao != null ? ordem.descricao : '-'}">-</span></p>
+                        <p><strong>Quantidade:</strong> <span th:text="${ordem.quantidade != null ? ordem.quantidade : 1}">1</span></p>
+                        <p><strong>Prioridade:</strong> <span th:text="${ordem.prioridade != null ? ordem.prioridade : '-'}">-</span></p>
+                        <p><strong>Status:</strong> <span th:text="${ordem.status != null ? ordem.status : '-'}">-</span></p>
+                        <p><strong>Data de Abertura:</strong> <span th:text="${ordem.dataAbertura != null ? ordem.dataAbertura : '-'}">-</span></p>
+                        <p><strong>Prazo:</strong> <span th:text="${ordem.prazo != null ? ordem.prazo : '-'}">-</span></p>
+                        <p><strong>Data de Conclusão:</strong> <span th:text="${ordem.dataConclusao != null ? ordem.dataConclusao : '-'}">-</span></p>
+                        <p><strong>Valor Total:</strong> <span th:text="${ordem.valorTotal != null ? ordem.valorTotal : '0.00'}">0.00</span></p>
+                        <p><strong>Valor Pago:</strong> <span th:text="${ordem.valorPago != null ? ordem.valorPago : '0.00'}">0.00</span></p>
+                        <p><strong>Observação Final:</strong> <span th:text="${ordem.observacaoFinal != null ? ordem.observacaoFinal : '-'}">-</span></p>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+    </div>
+</body>
+</html>

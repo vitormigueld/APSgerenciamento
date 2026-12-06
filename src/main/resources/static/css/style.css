@@ -7,12 +7,12 @@
     --primary: #2563EB;
     --sidebar: #172B4D;
 
-    --background: #F5F7FA;
+    --background: #E6F2FF; /* Fundo azul claro aplicado */
     --surface: #FFFFFF;
 
     --text: #1F2937;
     --text-muted: #64748B;
-    --border: #E5E7EB;
+    --border: #CBD5E1;
 
     --success: #16A34A;
     --warning: #D97706;
@@ -251,7 +251,7 @@ body {
     font-size: 14px;
 }
 
-/* BOTÃO PRINCIPAL */
+/* BOTÕES */
 
 .btn-primary {
     display: inline-flex;
@@ -263,6 +263,8 @@ body {
 
     background: var(--primary);
     color: white;
+    border: none;
+    cursor: pointer;
 
     text-decoration: none;
     border-radius: 8px;
@@ -275,6 +277,47 @@ body {
 
 .btn-primary:hover {
     background: #1D4ED8;
+}
+
+.btn-success {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    background: var(--success);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-success:hover {
+    background: #15803D;
+}
+
+/* ALERTAS */
+
+.alert-success {
+    background: #DCFCE7;
+    color: #15803D;
+    border: 1px solid #86EFAC;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.alert-danger {
+    background: #FEE2E2;
+    color: #B91C1C;
+    border: 1px solid #FCA5A5;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
 }
 
 /* ==============================
@@ -388,6 +431,7 @@ body {
 
 table {
     width: 100%;
+    background: var(--surface);
     border-collapse: collapse;
     text-align: left;
 }
@@ -439,6 +483,11 @@ tbody tr:hover {
 .status.completed {
     background: #DCFCE7;
     color: #15803D;
+}
+
+.status.cancelled {
+    background: #FEE2E2;
+    color: #B91C1C;
 }
 
 /* ==============================

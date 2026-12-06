@@ -1,102 +1,222 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clientes - SGOS</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
-            background-color: #f4f6f9;
+            background-color: #e6f2ff;
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        }
-        .page-card {
-            background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            margin: 0;
             padding: 24px;
+            color: #1f2937;
+        }
+        .container-box {
+            max-width: 1280px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(23, 43, 77, 0.06);
+            padding: 24px;
+        }
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            color: #172b4d;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            transition: background-color 0.15s ease;
+        }
+        .nav-links a:hover {
+            background-color: #dbeafe;
+        }
+        .search-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .search-bar input {
+            flex: 1;
+            min-width: 220px;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .btn-buscar {
+            background-color: #1d4ed8;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-buscar:hover {
+            background-color: #1e40af;
+        }
+        .btn-limpar {
+            text-decoration: none;
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        .alert-sucesso {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+        .alert-erro {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            font-size: 14px;
+        }
+        thead th {
+            background-color: #1d4ed8;
+            color: #ffffff;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        tbody td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            vertical-align: middle;
+        }
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+        .acoes a {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        .link-detalhes {
+            color: #1d4ed8;
+        }
+        .link-editar {
+            color: #0369a1;
+        }
+        .link-excluir {
+            color: #b91c1c;
         }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-white border-bottom mb-4">
-        <div class="container">
-            <a class="navbar-brand fw-bold" th:href="@{/}">SGOS</a>
-            <div class="navbar-nav flex-row gap-3">
-                <a class="nav-link" th:href="@{/}">Início</a>
-                <a class="nav-link active fw-semibold" th:href="@{/clientes}">Clientes</a>
+    <div class="container-box">
+        <div class="header-bar">
+            <h1>Clientes</h1>
+
+            <div class="nav-links">
+                <a th:href="@{/clientes/novo}">+ Novo Cliente</a>
+                <a th:href="@{/ordens}">Ordens de Serviço</a>
+                <a th:href="@{/inicio}">Início</a>
             </div>
         </div>
-    </nav>
 
-    <main class="container mb-5">
-        <div class="page-card">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-                <h1 class="h4 mb-0 fw-bold">Gerenciamento de Clientes</h1>
-                <a th:href="@{/clientes/novo}" class="btn btn-primary">+ Novo Cliente</a>
-            </div>
+        <div th:if="${mensagem}" class="alert-sucesso" th:text="${mensagem}"></div>
+        <div th:if="${erro}" class="alert-erro" th:text="${erro}"></div>
 
-            <!-- Mensagens de alerta -->
-            <div th:if="${mensagem}" class="alert alert-success py-2" role="alert">
-                <span th:text="${mensagem}"></span>
-            </div>
-            <div th:if="${erro}" class="alert alert-danger py-2" role="alert">
-                <span th:text="${erro}"></span>
-            </div>
+        <form th:action="@{/clientes}" method="get" class="search-bar">
+            <input type="text"
+                   name="busca"
+                   th:value="${busca}"
+                   placeholder="Buscar cliente por nome...">
+            <button type="submit" class="btn-buscar">Buscar</button>
+            <a th:if="${busca != null and !#strings.isEmpty(busca)}"
+               th:href="@{/clientes}"
+               class="btn-limpar">Limpar</a>
+        </form>
 
-            <!-- Pesquisa de clientes -->
-            <form th:action="@{/clientes}" method="get" class="row g-2 mb-4">
-                <div class="col-sm-8 col-md-5">
-                    <input type="text"
-                           name="busca"
-                           th:value="${busca}"
-                           class="form-control"
-                           placeholder="Buscar por nome..." />
-                </div>
-                <div class="col-auto d-flex gap-2">
-                    <button type="submit" class="btn btn-outline-secondary">Pesquisar</button>
-                    <a th:if="${busca != null and !#strings.isEmpty(busca)}"
-                       th:href="@{/clientes}"
-                       class="btn btn-light border">Limpar</a>
-                </div>
-            </form>
-
-            <!-- Tabela de clientes -->
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Nome</th>
-                            <th>Telefone</th>
-                            <th>CPF/CNPJ</th>
-                            <th class="text-end">Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr th:each="cliente : ${clientes}">
-                            <td class="fw-medium" th:text="${cliente.nome}">Nome do Cliente</td>
-                            <td th:text="${cliente.telefone}">(00) 00000-0000</td>
-                            <td th:text="${cliente.cpfCnpj}">000.000.000-00</td>
-                            <td class="text-end">
-                                <div class="d-inline-flex gap-1">
-                                    <a th:href="@{/clientes/{id}(id=${cliente.id})}"
-                                       class="btn btn-sm btn-outline-secondary">Detalhes</a>
-                                    <a th:href="@{/clientes/editar/{id}(id=${cliente.id})}"
-                                       class="btn btn-sm btn-outline-primary">Editar</a>
-                                    <a th:href="@{/clientes/excluir/{id}(id=${cliente.id})}"
-                                       class="btn btn-sm btn-outline-danger"
-                                       onclick="return confirm('Deseja realmente excluir este cliente?');">Excluir</a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr th:if="${#lists.isEmpty(clientes)}">
-                            <td colspan="4" class="text-center text-muted py-4">Nenhum cliente encontrado.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>CPF / CNPJ</th>
+                        <th>Telefone</th>
+                        <th>E-mail</th>
+                        <th>Endereço</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="cliente : ${clientes}">
+                        <td th:text="${cliente.id}">1</td>
+                        <td th:text="${cliente.nome != null ? cliente.nome : '-'}">Nome</td>
+                        <td th:text="${cliente.cpfCnpj != null ? cliente.cpfCnpj : '-'}">000.000.000-00</td>
+                        <td th:text="${cliente.telefone != null ? cliente.telefone : '-'}">(00) 00000-0000</td>
+                        <td th:text="${cliente.email != null ? cliente.email : '-'}">email@exemplo.com</td>
+                        <td th:text="${cliente.endereco != null ? cliente.endereco : '-'}">Endereço</td>
+                        <td class="acoes">
+                            <span th:if="${cliente.id != null}">
+                                <a th:href="@{/clientes/{id}(id=${cliente.id})}" class="link-detalhes">Detalhes</a>
+                                <a th:href="@{/clientes/editar/{id}(id=${cliente.id})}" class="link-editar">Editar</a>
+                                <a th:href="@{/clientes/excluir/{id}(id=${cliente.id})}"
+                                   class="link-excluir"
+                                   onclick="return confirm('Deseja realmente excluir este cliente?');">Excluir</a>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(clientes)}">
+                        <td colspan="7">Nenhum cliente encontrado.</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-    </main>
+    </div>
 </body>
 </html>

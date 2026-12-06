@@ -39,4 +39,14 @@ public class Servico {
 
     public BigDecimal getValorUnitario() { return valorUnitario; }
     public void setValorUnitario(BigDecimal valorUnitario) { this.valorUnitario = valorUnitario; }
+
+    public BigDecimal getSaldoRestante() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getSaldoRestante'");
+    }
+
+    public void setStatus(StatusOrdem concluida) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setStatus'");
+    }
 }

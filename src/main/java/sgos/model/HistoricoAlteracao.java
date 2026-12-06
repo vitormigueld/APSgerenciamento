@@ -88,4 +88,29 @@ public class HistoricoAlteracao {
     public String getDescricao() {
         return descricao;
     }
+
+    public void setOrdemServico(OrdemServico osSalva) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setOrdemServico'");
+    }
+
+    public void setUsuario(Usuario usuarioLogado) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setUsuario'");
+    }
+
+    public void setDataAlteracao(LocalDateTime conclusao) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setDataAlteracao'");
+    }
+
+    public void setTipoAlteracao(TipoAlteracao conclusao) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setTipoAlteracao'");
+    }
+
+    public void setDescricao(String string) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setDescricao'");
+    }
 }

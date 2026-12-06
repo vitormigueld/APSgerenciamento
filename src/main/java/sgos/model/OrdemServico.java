@@ -2,6 +2,7 @@ package sgos.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,6 +42,10 @@ public class OrdemServico {
     private BigDecimal valorPago = BigDecimal.ZERO;
     private LocalDate prazo;
     private LocalDate dataAbertura = LocalDate.now();
+    private LocalDateTime dataConclusao;
+
+    @Column(length = 1000)
+    private String observacaoFinal;
 
     @Enumerated(EnumType.STRING)
     private StatusOrdem status = StatusOrdem.PENDENTE;
@@ -111,11 +116,17 @@ public class OrdemServico {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    private void recalcularPago() {
-        this.valorPago = this.pagamentos.stream()
-                .map(p -> p.getValor() != null ? p.getValor() : BigDecimal.ZERO)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    public void recalcularPago() {
+    if (this.pagamentos == null || this.pagamentos.isEmpty()) {
+        if (this.valorPago == null) {
+            this.valorPago = BigDecimal.ZERO;
+        }
+        return;
     }
+    this.valorPago = this.pagamentos.stream()
+            .map(p -> p != null && p.getValor() != null ? p.getValor() : BigDecimal.ZERO)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
+}
 
     @Transient
     public BigDecimal getSaldoRestante() {
@@ -123,6 +134,33 @@ public class OrdemServico {
         BigDecimal pago = valorPago != null ? valorPago : BigDecimal.ZERO;
         return total.subtract(pago);
     }
+
+    public void finalizar() {
+        finalizar(this.observacaoFinal);
+    }
+
+    public void finalizar(String observacaoFinal) {
+    if (this.status == StatusOrdem.CONCLUIDA) {
+        throw new IllegalStateException("Esta O.S. já está concluída.");
+    }
+    if (this.status == StatusOrdem.CANCELADA) {
+        throw new IllegalStateException("Não é possível finalizar uma O.S. cancelada.");
+    }
+
+    recalcularTotais();
+    recalcularPago();
+
+    BigDecimal restante = getSaldoRestante();
+    if (restante.compareTo(BigDecimal.ZERO) > 0) {
+        throw new IllegalStateException("Falta pagar R$ " + restante.setScale(2, java.math.RoundingMode.HALF_UP) + " para finalizar.");
+    }
+
+    if (observacaoFinal != null && !observacaoFinal.isBlank()) {
+        this.observacaoFinal = observacaoFinal.trim();
+    }
+    this.status = StatusOrdem.CONCLUIDA;
+    this.dataConclusao = LocalDateTime.now();
+}
 
     public Long getId() {
         return id;
@@ -202,6 +240,22 @@ public class OrdemServico {
 
     public void setDataAbertura(LocalDate dataAbertura) {
         this.dataAbertura = dataAbertura;
+    }
+
+    public LocalDateTime getDataConclusao() {
+        return dataConclusao;
+    }
+
+    public void setDataConclusao(LocalDateTime dataConclusao) {
+        this.dataConclusao = dataConclusao;
+    }
+
+    public String getObservacaoFinal() {
+        return observacaoFinal;
+    }
+
+    public void setObservacaoFinal(String observacaoFinal) {
+        this.observacaoFinal = observacaoFinal;
     }
 
     public StatusOrdem getStatus() {
